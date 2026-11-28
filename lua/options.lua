@@ -38,7 +38,7 @@ vim.cmd("colorscheme kanagawa")
 local treesitter = require("nvim-treesitter")
 treesitter.setup({
   ensure_installed = { 
-		"go", "pyright", "ruff_lsp", "lua", "javascript", "typescript", "js", "ts", "tsx", "jsx", 
+		"go", "python", "ruff_lsp", "lua", "javascript", "typescript", "js", "ts", "tsx", "jsx", 
 		"html", "css", "json", "javascriptreact", "typescriptreact", "prisma" }, 
   highlight = {
     enable = true,
@@ -175,7 +175,7 @@ require('telescope').setup{
   defaults = {
     file_ignore_patterns = {
       "%.git/",
-			"/usr/local/go",
+			-- "/usr/local/go",
 			-- "vendor",
       ".cache",
 			"node_modules"
@@ -228,11 +228,11 @@ null_ls.setup({
 })
 
 null_ls.register({
-  name = "golangci-lint-v2",
+  name = "golangci-lint",
   method = null_ls.methods.FORMATTING,
   filetypes = { "go" },
   generator = null_ls.formatter({
-    command = "golangci-lint-v2",
+    command = "golangci-lint",
     args = { "fmt", "--stdin" },
     to_stdin = true,
     cwd = function(params)
@@ -242,19 +242,19 @@ null_ls.register({
 })
 
 local golangci_lint_v2 = helpers.make_builtin({
-  name = "golangci-lint-v2",
+  name = "golangci-lint",
   method = null_ls.methods.DIAGNOSTICS_ON_SAVE,
   filetypes = { "go" },
   generator_opts = {
-    command = "golangci-lint-v2",
+    command = "golangci-lint",
     args = {
       "run",
-      "--fast-only",
       "--output.json.path=stdout",
-      "--output.text.path=NUL",
+      "--output.text.path=/dev/null",
       "--show-stats=false",
       "$DIRNAME",
-      "--path-prefix", "$ROOT",
+      -- "--path-prefix", "$ROOT",
+			"--path-mode", "abs",
     },
     to_stdout = true,
     from_stderr = false,
@@ -275,7 +275,7 @@ local golangci_lint_v2 = helpers.make_builtin({
           table.insert(diags, {
             row = issue.Pos.Line,
             col = issue.Pos.Column,
-            source = issue.FromLinter or "golangci-lint-v2",
+            source = issue.FromLinter or "golangci-lint",
             message = issue.Text,
             severity = vim.diagnostic.severity.WARN,
           })

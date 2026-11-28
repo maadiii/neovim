@@ -2,6 +2,7 @@ local golangci_config = [[
 version: "2"
 
 linters:
+  default: none
   enable:
   - forbidigo
   - gocritic
@@ -16,7 +17,6 @@ linters:
   - forcetypeassert
   - tagliatelle
   - dupl
-  - nonamedreturns
   - paralleltest
   - cyclop
   - nakedret

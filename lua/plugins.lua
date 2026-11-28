@@ -48,16 +48,24 @@ require("lazy").setup({
       "hrsh7th/cmp-path",
     },
   },
-  { 
-		"mfussenegger/nvim-dap",
+	{
+  	"mfussenegger/nvim-dap",
+  	dependencies = {
+	    "rcarriga/nvim-dap-ui",
+	    "nvim-neotest/nvim-nio",
+	    "williamboman/mason.nvim",
+  	  "jay-babu/mason-nvim-dap.nvim",
+  	},
+  	config = function()
+  	  require("mason-nvim-dap").setup({
+  	    ensure_installed = { "codelldb" },
+  	    automatic_installation = true,
+  	  })
+  	end,
 	},
   {
     "leoluz/nvim-dap-go",
     dependencies = { "mfussenegger/nvim-dap" },
-  },
-  {
-    "rcarriga/nvim-dap-ui",
-    dependencies = { "mfussenegger/nvim-dap", "nvim-neotest/nvim-nio" },
   },
 	{
 	  "nvim-telescope/telescope.nvim",
@@ -121,16 +129,16 @@ require("lazy").setup({
     "SmiteshP/nvim-navic",
     dependencies = "neovim/nvim-lspconfig"
   },
-	{
-	  "sphamba/smear-cursor.nvim",
-	  opts = {
-	    smear_between_buffers = true,
-	    smear_between_neighbor_lines = true,
-	    scroll_buffer_space = true,
-	    legacy_computing_symbols_support = false,
-	    smear_insert_mode = true,
-	  },
-	},
+	-- {
+	--   "sphamba/smear-cursor.nvim",
+	--   opts = {
+	--     smear_between_buffers = true,
+	--     smear_between_neighbor_lines = true,
+	--     scroll_buffer_space = true,
+	--     legacy_computing_symbols_support = false,
+	--     smear_insert_mode = true,
+	--   },
+	-- },
 	{
     "stevearc/conform.nvim",
 		lazy = false,
@@ -203,7 +211,6 @@ require("lazy").setup({
   		local pythonconfig = {
   		  dap = { justMyCode = false },
   		  python = function()
-  		    -- اتوماتیک virtualenv را پیدا می‌کند
   		    local venv_python = vim.fn.getcwd() .. "/.venv/bin/python"
   		    if vim.fn.filereadable(venv_python) == 1 then
   		      return venv_python
@@ -236,23 +243,9 @@ require("lazy").setup({
 	{
 		'yioneko/nvim-vtsls'
 	},
-	{
-  	"mfussenegger/nvim-dap",
-  	dependencies = {
-  	  "williamboman/mason.nvim",
-  	  "jay-babu/mason-nvim-dap.nvim", -- این پل بین mason و dap رو می‌سازه
-  	},
-  	config = function()
-  	  require("mason-nvim-dap").setup({
-  	    ensure_installed = { "codelldb" },
-  	    automatic_installation = true,
-  	  })
-  	  -- بقیه‌ی کانفیگ dap اینجا
-  	end,
-	},
  	{
     "mrcjkb/rustaceanvim",
-    lazy = false,   -- این پلاگین نباید lazy-load بشه
+    lazy = false,
     ft = { "rust" },
     dependencies = {
       "williamboman/mason.nvim",
@@ -264,13 +257,5 @@ require("lazy").setup({
 	  config = function()
 	    require("crates").setup()
 	  end,
-	},
-	{
-	  "mfussenegger/nvim-dap",
-	  dependencies = {
-	    "rcarriga/nvim-dap-ui",
-	    "nvim-neotest/nvim-nio",
-	    "williamboman/mason.nvim",
-	  },
 	},
 })
