@@ -21,6 +21,12 @@ require("lazy").setup({
     "nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",
     event = { "BufReadPost", "BufNewFile" },
+		opts = {
+  		ensure_installed = { 
+				"go", "python", "ruff_lsp", "lua", "javascript", "typescript", "js", "ts", "tsx", "jsx", 
+				"html", "css", "json", "javascriptreact", "typescriptreact", "prisma", "proto",
+			}, 
+		},
     lazy = false,
   },
   { "nvim-tree/nvim-web-devicons" },
@@ -82,7 +88,18 @@ require("lazy").setup({
 			"nvimtools/none-ls-extras.nvim"
 		}
 	},
-	{ "mfussenegger/nvim-lint" },
+	-- { "mfussenegger/nvim-lint" },
+	{
+	  "mfussenegger/nvim-lint",
+	  config = function()
+	    require("lint").linters_by_ft = {
+	      proto = { "buf_lint" },
+	    }
+	    vim.api.nvim_create_autocmd({ "BufWritePost", "BufReadPost" }, {
+	      callback = function() require("lint").try_lint() end,
+	    })
+	  end,
+	},
 	{ "github/copilot.vim" },
 	{
     "CopilotC-Nvim/CopilotChat.nvim",
@@ -145,6 +162,7 @@ require("lazy").setup({
     opts = {
 			formatters_by_ft = {
 				python = {"ruff_format"},
+	      proto = { "buf" },
 			},
       format_on_save = {
         timeout_ms = 500,

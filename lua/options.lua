@@ -39,7 +39,7 @@ local treesitter = require("nvim-treesitter")
 treesitter.setup({
   ensure_installed = { 
 		"go", "python", "ruff_lsp", "lua", "javascript", "typescript", "js", "ts", "tsx", "jsx", 
-		"html", "css", "json", "javascriptreact", "typescriptreact", "prisma" }, 
+		"html", "css", "json", "javascriptreact", "typescriptreact", "prisma", "proto" }, 
   highlight = {
     enable = true,
     additional_vim_regex_highlighting = true,

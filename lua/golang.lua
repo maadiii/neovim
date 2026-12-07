@@ -19,7 +19,6 @@ linters:
   - dupl
   - paralleltest
   - cyclop
-  - nakedret
   - recvcheck
   - staticcheck
   - errcheck
